@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Venado Tuerto</title>
+    <!-- 1. DEPENDENCIA: Tailwind CSS (para el diseño, cargado desde CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 2. DEPENDENCIA: Iconos Lucide (cargados desde CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- 3. DEPENDENCIA: Fuentes (cargadas desde Google Fonts) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 4. VINCULACIÓN CRUCIAL AL ARCHIVO DE ESTILOS EXTERNO -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="text-gray-800">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center cursor-pointer" onclick="switchView('home')">
+                    <div class="bg-indigo-600 text-white p-2 rounded-lg mr-2">
+                        <i data-lucide="map-pin"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 tracking-tight">Guía Venado</h1>
+                        <p class="text-xs text-gray-500 -mt-1">Conectando la ciudad</p>
+                    </div>
+                </div>
+                
+                <!-- Menú Escritorio -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="switchView('home')" class="text-gray-600 hover:text-indigo-600 font-medium transition-colors">Inicio</button>
+                    <button onclick="switchView('directory')" class="text-gray-600 hover:text-indigo-600 font-medium transition-colors">Directorio</button>
+                    <button onclick="openModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-full font-medium transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                        Publicar mi Negocio
+                    </button>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="flex items-center md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-600 p-2">
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 py-2 px-4 space-y-2 shadow-lg absolute w-full">
+            <button onclick="switchView('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Inicio</button>
+            <button onclick="switchView('directory'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Directorio</button>
+            <button onclick="openModal(); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-indigo-600 bg-indigo-50">Publicar Gratis</button>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="main-content">
+        
+        <!-- VISTA INICIO (HOME) -->
+        <div id="home-view" class="fade-in">
+            <!-- Hero Section -->
+            <div class="bg-indigo-900 text-white py-20 px-4 relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/city-fields.png');"></div>
+                <div class="max-w-4xl mx-auto text-center relative z-10">
+                    <h2 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">
+                        Encuentra lo mejor de <br />
+                        <span class="text-indigo-300">Venado Tuerto</span>
+                    </h2>
+                    <p class="text-lg md:text-xl text-indigo-100 mb-10 max-w-2xl mx-auto">
+                        La guía digital más completa. Desde plomeros de confianza hasta las mejores tiendas de la ciudad.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <button onclick="switchView('directory')" class="bg-white text-indigo-900 px-8 py-3.5 rounded-full font-bold text-lg shadow-lg hover:bg-indigo-50 transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="search"></i> Buscar ahora
+                        </button>
+                        <button onclick="openModal('professional')" class="bg-indigo-800 border border-indigo-700 text-white px-8 py-3.5 rounded-full font-bold text-lg hover:bg-indigo-700 transition-colors">
+                            Soy Profesional
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categorías Rápidas -->
+            <div class="max-w-7xl mx-auto px-4 py-16">
+                <h3 class="text-2xl font-bold text-center mb-12 text-gray-800">¿Qué estás buscando hoy?</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <!-- Card Comercios -->
+                    <div onclick="filterByCategory('Comercios')" class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md border border-gray-100 text-center cursor-pointer transition-all transform hover:-translate-y-1 group">
+                        <div class="bg-blue-100 text-blue-600 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="store" size="32"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800">Comercios</h4>
+                    </div>
+                     <!-- Card Profesionales -->
+                     <div onclick="filterByCategory('Profesionales')" class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md border border-gray-100 text-center cursor-pointer transition-all transform hover:-translate-y-1 group">
+                        <div class="bg-purple-100 text-purple-600 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="briefcase" size="32"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800">Profesionales</h4>
+                    </div>
+                    <!-- Card Cerca -->
+                    <div onclick="switchView('directory')" class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md border border-gray-100 text-center cursor-pointer transition-all transform hover:-translate-y-1 group">
+                        <div class="bg-green-100 text-green-600 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="map-pin" size="32"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800">Cerca tuyo</h4>
+                    </div>
+                    <!-- Card Destacados -->
+                    <div onclick="switchView('directory')" class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md border border-gray-100 text-center cursor-pointer transition-all transform hover:-translate-y-1 group">
+                        <div class="bg-orange-100 text-orange-600 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="star" size="32"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800">Destacados</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Footer -->
+            <div class="bg-slate-900 text-white py-16 px-4">
+                <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-2">¿Tenés un negocio en Venado?</h3>
+                        <p class="text-slate-400">Súmate a la red de profesionales más grande de la región.</p>
+                    </div>
+                    <button onclick="openModal()" class="bg-indigo-500 hover:bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold transition-colors flex items-center gap-2">
+                        Registrarme Gratis <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA DIRECTORIO -->
+        <div id="directory-view" class="hidden-section fade-in max-w-7xl mx-auto px-4 py-8">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Directorio</h2>
+                <p class="text-gray-500 mt-1">Encontrá exactamente lo que necesitas</p>
+            </div>
+
+            <!-- Buscador y Filtros -->
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-200 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <!-- Input Búsqueda -->
+                    <div class="md:col-span-5 relative">
+                        <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5"></i>
+                        <input type="text" id="search-input" placeholder="Buscar plomero, ferretería, nombre..." 
+                            class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none transition-all">
+                    </div>
+
+                    <!-- Select Categoría -->
+                    <div class="md:col-span-3 relative">
+                        <i data-lucide="filter" class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5"></i>
+                        <select id="category-select" class="w-full pl-10 pr-8 py-3 bg-gray-50 border border-gray-200 rounded-lg appearance-none focus:ring-2 focus:ring-indigo-500 outline-none cursor-pointer">
+                            <option value="Todas">Todas las Categorías</option>
+                            <option value="Construcción">Construcción</option>
+                            <option value="Salud">Salud</option>
+                            <option value="Tecnología">Tecnología</option>
+                            <option value="Arquitectura">Arquitectura</option>
+                            <option value="Gastronomía">Gastronomía</option>
+                            <option value="Oficios">Oficios</option>
+                        </select>
+                    </div>
+
+                    <!-- Botones Tipo -->
+                    <div class="md:col-span-4 flex bg-gray-100 p-1 rounded-lg">
+                        <button onclick="setType('all')" id="btn-all" class="flex-1 rounded-md text-sm font-medium transition-all bg-white text-gray-800 shadow-sm py-2">Todos</button>
+                        <button onclick="setType('professional')" id="btn-pro" class="flex-1 rounded-md text-sm font-medium transition-all text-gray-500 hover:text-gray-700 py-2">Profesionales</button>
+                        <button onclick="setType('business')" id="btn-bus" class="flex-1 rounded-md text-sm font-medium transition-all text-gray-500 hover:text-gray-700 py-2">Negocios</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de Resultados -->
+            <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Se llena dinámicamente con JS -->
+            </div>
+            
+            <!-- Mensaje Sin Resultados -->
+            <div id="no-results" class="hidden-section text-center py-20 bg-white rounded-xl border border-gray-100 border-dashed">
+                <div class="bg-gray-50 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="search" class="text-gray-400 w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-medium text-gray-900">No se encontraron resultados</h3>
+                <p class="text-gray-500 mt-2">Intenta cambiar los filtros.</p>
+                <button onclick="resetFilters()" class="mt-4 text-indigo-600 font-medium hover:underline">Limpiar filtros</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL DE REGISTRO -->
+    <div id="register-modal" class="hidden-section fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm fade-in">
+        <div class="bg-white rounded-2xl w-full max-w-md p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <i data-lucide="x"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="bg-indigo-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 text-indigo-600">
+                    <i data-lucide="user-plus"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900">Publicar en la Guía</h3>
+                <p class="text-gray-500 text-sm">Completa tus datos para unirte a la red.</p>
+            </div>
+
+            <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+                    <input type="text" required placeholder="Ej: Ferretería El Martillo" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Tipo</label>
+                    <select id="modal-type-select" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <option value="business">Negocio / Local</option>
+                        <option value="professional">Profesional Independiente</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Rubro</label>
+                    <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <option>Construcción</option>
+                        <option>Salud</option>
+                        <option>Tecnología</option>
+                        <option>Gastronomía</option>
+                        <option>Oficios</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Teléfono</label>
+                    <input type="tel" required placeholder="3462..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg font-bold hover:bg-indigo-700 transition-colors shadow-lg mt-2">
+                    Enviar Solicitud
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-200 pt-12 pb-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center gap-2 mb-4 text-indigo-900">
+                <i data-lucide="map-pin"></i>
+                <span class="text-xl font-bold">Guía Venado</span>
+            </div>
+            <p class="text-gray-500 mb-8 max-w-md mx-auto">La plataforma líder para conectar clientes con profesionales y negocios en Venado Tuerto.</p>
+            <div class="text-sm text-gray-400">&copy; 2024 Guía Venado.</div>
+        </div>
+    </footer>
+
+    <!-- VINCULACIÓN CRUCIAL AL ARCHIVO DE LÓGICA EXTERNO -->
+    <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,50 @@
+/* --- CONFIGURACIÓN BASE --- */
+
+/* Asigna la fuente Inter a todo el cuerpo, cargada desde Google Fonts en el HTML. */
+body {
+    font-family: 'Inter', sans-serif;
+    /* Color de fondo suave (coincide con bg-slate-50 de Tailwind) */
+    background-color: #f8fafc; 
+}
+
+/* Scroll suave para cuando se navega entre vistas */
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* --- ANIMACIONES Y UTILIDADES DE JS --- */
+
+/* Clase usada por JavaScript para ocultar las vistas o modales, 
+   asegurando que se sobrescriba cualquier estilo de display. */
+.hidden-section {
+    display: none !important;
+}
+
+/* Animación de entrada: usada para hacer que las vistas (Home/Directorio) 
+   aparezcan suavemente al cambiar. */
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Definición de la animación fade-in */
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+
+/* --- ESTILOS ESPECÍFICOS DE COMPONENTES --- */
+
+/* Efecto de zoom en la imagen de la tarjeta (listing-card) al pasar el cursor. 
+   La clase .card-image es la imagen dentro de la tarjeta. */
+.listing-card:hover .card-image {
+    transform: scale(1.05);
+}
+
